@@ -61,10 +61,27 @@ nav a {
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    left: 0;
+    bottom: -8px;
+    background: linear-gradient(90deg, var(--violet), var(--teal));
+    transition: width 0.3s ease;
+    border-radius: 5px;
 }
 
 nav a:hover {
     color: var(--violet);
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 /* 7. Main content */
@@ -478,6 +495,25 @@ footer {
     margin-bottom: 15px;
 }
 
+/* ANIMATED SECTION HEADINGS */
+
+.reveal .section-heading h2 {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.reveal.visible .section-heading h2 {
+    animation: headingRise 1s ease forwards;
+}
+
+@keyframes headingRise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: 0 0 15px rgba(128, 87, 232, 0.18);
+    }
+}
+
 .section-heading p {
     color: #596579;
     font-size: 17px;
@@ -535,8 +571,9 @@ footer {
 /* CARD HOVER EFFECT */
 
 .project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 18px 40px rgba(80, 75, 180, 0.15);
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 22px 45px rgba(80, 75, 180, 0.22);
+    border-color: #a78bfa;
 }
 
 /* PROJECT ICON */
@@ -683,7 +720,7 @@ footer {
 }
 
 .project-card:hover .project-image img {
-    transform: scale(1.04);
+    transform: scale(1.07);
 }
 
 /* SKILLS & TECHNOLOGIES */
@@ -717,11 +754,17 @@ footer {
 .skill-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 15px 30px rgba(99, 102, 241, 0.12);
+    border-color: #a78bfa;
 }
 
 .skill-icon {
     font-size: 35px;
     margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+.skill-card:hover .skill-icon {
+    transform: scale(1.2) rotate(-5deg);
 }
 
 .skill-card h3 {
@@ -886,4 +929,326 @@ footer {
 #backToTop:hover {
     background: #1e2d50;
     transform: translateY(-5px);
+}
+
+/* ==================================
+   ANIMATED HERO INTRODUCTION
+================================== */
+
+.hero-title {
+    line-height: 1.3;
+}
+
+.hero-title span {
+    display: block;
+    color: #8060d9;
+    animation: nameEntrance 1.2s ease-out both;
+}
+
+@keyframes nameEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ROTATING PHRASES */
+
+.rotating-intro {
+    margin-top: 25px;
+}
+
+.rotating-intro h2 {
+    font-size: 1.5rem;
+    color: #1e2d50;
+    margin-bottom: 12px;
+}
+
+.rotating-words {
+    position: relative;
+    height: 1.8em;
+    overflow: hidden;
+    color: #8060d9;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.rotating-words span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    animation: phraseRotation 16s infinite;
+}
+
+.rotating-words span:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.rotating-words span:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.rotating-words span:nth-child(4) {
+    animation-delay: 12s;
+}
+
+@keyframes phraseRotation {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    5%, 20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    25% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+}
+/* FLOATING HERO DECORATIONS */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Floating circles */
+
+.floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(128, 96, 217, 0.25);
+    animation: floatAround 7s ease-in-out infinite;
+}
+
+.circle-one {
+    width: 65px;
+    height: 65px;
+    top: 12%;
+    left: 8%;
+}
+
+.circle-two {
+    width: 35px;
+    height: 35px;
+    bottom: 18%;
+    left: 43%;
+    animation-delay: 2s;
+}
+
+.circle-three {
+    width: 85px;
+    height: 85px;
+    top: 15%;
+    right: 8%;
+    animation-delay: 4s;
+}
+
+/* Rotating ring */
+
+.floating-ring {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border: 3px dashed rgba(64, 190, 180, 0.4);
+    border-radius: 50%;
+    bottom: 10%;
+    right: 12%;
+    animation: rotateRing 15s linear infinite;
+}
+
+/* Glowing dots */
+
+.floating-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #8060d9;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(128, 96, 217, 0.6);
+    animation: pulseDot 3s ease-in-out infinite;
+}
+
+.dot-one {
+    top: 30%;
+    left: 48%;
+}
+
+.dot-two {
+    bottom: 25%;
+    right: 35%;
+    background: #40beb4;
+    animation-delay: 1.5s;
+}
+
+/* Animation effects */
+
+@keyframes floatAround {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.7);
+        opacity: 1;
+    }
+}
+
+/* MORE LIVELY HERO DECORATIONS */
+
+.floating-circle {
+    border: 3px solid rgba(128, 96, 217, 0.55);
+    box-shadow: 0 0 20px rgba(128, 96, 217, 0.18);
+    animation: floatAround 4s ease-in-out infinite;
+}
+
+.circle-one {
+    width: 90px;
+    height: 90px;
+}
+
+.circle-two {
+    width: 55px;
+    height: 55px;
+    animation-duration: 5s;
+}
+
+.circle-three {
+    width: 110px;
+    height: 110px;
+    border-color: rgba(64, 190, 180, 0.6);
+    animation-duration: 6s;
+}
+
+.floating-ring {
+    width: 120px;
+    height: 120px;
+    border-width: 4px;
+    border-color: rgba(64, 190, 180, 0.65);
+    animation: rotateRing 8s linear infinite;
+}
+
+.floating-dot {
+    width: 17px;
+    height: 17px;
+    box-shadow: 0 0 22px rgba(128, 96, 217, 0.9);
+    animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+.dot-two {
+    width: 20px;
+    height: 20px;
+}
+
+/* More noticeable floating movement */
+
+@keyframes floatAround {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-40px) rotate(25deg);
+    }
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep decorations above the canvas */
+.hero-decorations {
+    z-index: 1;
+}
+
+/* Keep text and profile image in front */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* KEEP DECORATIONS AWAY FROM IMPORTANT CONTENT */
+
+.circle-one {
+    top: 65%;
+    left: 3%;
+    width: 55px;
+    height: 55px;
+}
+
+.circle-two {
+    top: 42%;
+    left: 53%;
+    width: 35px;
+    height: 35px;
+}
+
+.circle-three {
+    top: 5%;
+    right: 3%;
+    width: 65px;
+    height: 65px;
+}
+
+.floating-ring {
+    bottom: 5%;
+    right: 3%;
+    width: 75px;
+    height: 75px;
+}
+
+.dot-one {
+    top: 12%;
+    left: 55%;
+}
+
+.dot-two {
+    bottom: 12%;
+    right: 40%;
 }
