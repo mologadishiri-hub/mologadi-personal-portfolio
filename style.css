@@ -1267,3 +1267,9 @@ footer {
         width: 100%;
     }
 }
+
+/* LITTLE TREASURES PREVIEW: keep its logo and name in view */
+
+.project-card:nth-child(4) .project-image img {
+    object-position: left top;
+}
